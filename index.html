@@ -3,89 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RaccoonX · 两款开源/实用工具</title>
-<meta name="description" content="RaccoonX 品牌下的两款软件：开源数据库智能巡检与实时监控平台，以及手机屏幕补光与自拍工具。">
-<link rel="icon" href="/dbcheck_logo_icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<title>浣熊工具</title>
 <style>
-:root{--orange:#E23B2E;--orange2:#FF7A3D;--ink:#1b1b1f;--muted:#666;--line:#eee}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,"Microsoft YaHei",sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
-header{padding:22px 0;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:22px}
-.brand img{width:36px;height:36px;object-fit:contain}
-.brand span{background:linear-gradient(90deg,var(--orange),var(--orange2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero{text-align:center;padding:76px 0 44px}
-.hero .eyebrow{display:inline-block;padding:6px 16px;border-radius:999px;background:#fff1e9;color:var(--orange);font-size:13px;font-weight:600;margin-bottom:22px}
-.hero h1{font-family:"Space Grotesk","Microsoft YaHei",sans-serif;font-size:clamp(32px,5vw,52px);line-height:1.2;letter-spacing:-.5px}
-.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--orange),var(--orange2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{margin-top:18px;color:var(--muted);font-size:17px;line-height:1.8}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:28px;padding:24px 0 80px}
-.card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;text-decoration:none;color:inherit;transition:transform .25s,box-shadow .25s,border-color .25s}
-.card:hover{transform:translateY(-6px);box-shadow:0 20px 48px rgba(226,59,46,.13);border-color:#ffd2c4}
-.card .top{height:190px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#fff4ec,#ffe6d9)}
-.card.app .top{background:linear-gradient(135deg,#f2edff,#e7dcff)}
-.card .top img{width:150px;height:150px;object-fit:contain;filter:drop-shadow(0 8px 16px rgba(0,0,0,.12))}
-.card .body{padding:26px 28px 30px;flex:1;display:flex;flex-direction:column}
-.card .tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.5px;padding:4px 10px;border-radius:6px;background:#fff1e9;color:var(--orange)}
-.card.app .tag{background:#efe9ff;color:#6d4bd8}
-.card h2{font-family:"Space Grotesk","Microsoft YaHei",sans-serif;font-size:26px;margin:14px 0 6px}
-.card .en{color:#999;font-size:13px;font-family:"Space Grotesk",sans-serif}
-.card p{color:var(--muted);line-height:1.8;margin-top:16px;font-size:15px}
-.card ul{list-style:none;margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
-.card li{font-size:12px;color:#555;background:#f7f7f7;border-radius:999px;padding:5px 12px}
-.card .go{margin-top:auto;padding-top:24px;color:var(--orange);font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
-.card.app .go{color:#6d4bd8}
-.card .go i{transition:transform .2s}
-.card:hover .go i{transform:translateX(5px)}
-footer{border-top:1px solid var(--line);padding:28px 0;color:#999;font-size:13px;text-align:center;line-height:1.9}
-footer a{color:#666}
-@media(max-width:640px){.hero{padding:52px 0 30px}.cards{padding-bottom:50px}}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#fafafa;color:#333;font:16px/1.8 -apple-system,"Microsoft YaHei",sans-serif;padding:24px;text-align:center}
+.main{max-width:520px}
+h1{font-size:26px;font-weight:600;margin-bottom:12px}
+p{color:#666;font-size:15px}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="brand"><img src="/dbcheck_logo_icon.png" alt=""><span>RaccoonX</span></div></div></header>
-
-<main class="wrap">
-  <div class="hero">
-    <div class="eyebrow"><i class="fas fa-paw"></i> 一个品牌 · 两款软件</div>
-    <h1>选择你要了解的 <em>RaccoonX</em> 产品</h1>
-    <p>从数据库运维到手机摄影，两款工具，同一个开源精神。</p>
-  </div>
-
-  <div class="cards">
-    <a class="card" href="/raccoonx/">
-      <div class="top"><img src="/mascot.png" alt="RaccoonX 智能巡检官"></div>
-      <div class="body">
-        <span class="tag">开源 · Apache 2.0</span>
-        <h2>RaccoonX 数据库巡检</h2>
-        <div class="en">Database Inspection &amp; Monitoring</div>
-        <p>开源数据库智能巡检与实时监控平台。支持 MySQL、PostgreSQL、Oracle、SQL Server、达梦等二十余种数据库，定时报告、实时大屏、AI 诊断。</p>
-        <ul><li>多数据库</li><li>智能诊断</li><li>实时监控</li><li>本地部署</li></ul>
-        <div class="go">进入官网 <i class="fas fa-arrow-right"></i></div>
-      </div>
-    </a>
-
-    <a class="card app" href="/lumi/">
-      <div class="top"><img src="/lumi/app_icon.png" alt="浣熊补光灯图标"></div>
-      <div class="body">
-        <span class="tag">Google Play · 付费下载</span>
-        <h2>浣熊补光灯</h2>
-        <div class="en">Raccoon Light</div>
-        <p>手机屏幕补光与自拍辅助工具。多区控光、精确色温、实时美颜滤镜、音量键全隐藏盲拍。无广告、无账号、不收集任何数据。</p>
-        <ul><li>多区补光</li><li>实时美颜</li><li>音量键盲拍</li><li>隐私优先</li></ul>
-        <div class="go">产品介绍 <i class="fas fa-arrow-right"></i></div>
-      </div>
-    </a>
-  </div>
-</main>
-
-<footer><div class="wrap">
-  联系：<a href="mailto:sdfiyon@gmail.com">sdfiyon@gmail.com</a> · GitHub：<a href="https://github.com/fiyo/DBCheck">fiyo/DBCheck</a><br>
-  <span>© 2026 RaccoonX · Jack Ge</span>
-</div></footer>
+<div class="main">
+  <h1>浣熊工具</h1>
+  <p>网站正在建设中，暂未开放访问。</p>
+</div>
 </body>
 </html>

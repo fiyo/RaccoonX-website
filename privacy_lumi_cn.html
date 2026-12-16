@@ -20,13 +20,13 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid #eee;color:#666;fon
 </head>
 <body>
 <h1>浣熊补光灯 隐私政策</h1>
-<p class="meta">中国大陆地区 · 官网与小米应用商店免费版　|　更新日期：2026 年 12 月 6 日　|　生效日期：2026 年 12 月 6 日</p>
+<p class="meta">中国大陆地区 · 官网免费版　|　更新日期：2026 年 12 月 6 日　|　生效日期：2026 年 12 月 6 日</p>
 
-<p>本政策适用于由山东葛氏健康产业有限公司（以下简称「我们」）在官方网站及小米应用商店发布的「浣熊补光灯」Android 应用（包名 <code>com.raccoonx</code>，免费下载版本）。本政策单独成文，与《用户协议》相互独立。</p>
+<p>本政策适用于由浣熊工具（以下简称「我们」）在官方网站发布的「浣熊补光灯」Android 应用（包名 <code>com.raccoonx</code>，免费下载版本）。本政策单独成文，与《用户协议》相互独立。</p>
 
 <h2>一、信息处理概况</h2>
 <p>本应用是本地运行的屏幕补光与拍照工具。补光、调色、取景、拍照、照片回看等核心功能全部在您的设备内完成，不依赖服务器。应用不设置账号、不提供登录、不进行云端同步，也不向我们的服务器上传任何数据。作为开发者，我们无法读取您设备上的设置和照片。</p>
-<p>「更多」页的「检查更新」是手动触发功能。只有您点击后，应用才会向 <code>https://raccoonx.cn/lumi/version.json</code> 发起一次请求，读取当前版本号和更新说明。请求中不携带设备型号、号码、位置、照片、设置或任何用户标识；应用不会在后台自动检查，也不会用该请求做广告、统计或画像。</p>
+<p>软件启动完成后会自动向 <code>https://raccoonx.cn/lumi/version.json</code> 发起一次请求，读取当前版本号和更新说明；「更多」页也可以手动触发检查。每次请求都不携带设备型号、号码、位置、照片、设置或任何用户标识；应用不会用该请求做广告、统计或画像。发现新版本时会提示您选择更新或取消，选择取消不影响正常使用。</p>
 <p>本版本不收集个人信息，不接入广告 SDK、统计分析 SDK 或用户画像 SDK。</p>
 
 <h2>二、设备本地保存的数据</h2>
@@ -41,7 +41,7 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid #eee;color:#666;fon
 <table>
 <tr><th>权限</th><th>使用目的</th><th>是否联网</th><th>拒绝后的影响</th></tr>
 <tr><td>相机 <code>CAMERA</code></td><td>显示取景画面、拍摄照片</td><td>否</td><td>无法取景与拍照，补光功能仍可使用</td></tr>
-<tr><td>网络 <code>INTERNET</code></td><td>仅在您点击「检查更新」时读取官网版本文件</td><td>仅该操作使用</td><td>无法检查更新，补光与拍照不受影响</td></tr>
+<tr><td>网络 <code>INTERNET</code></td><td>启动后自动检查一次，也可在「更多」页手动检查，只读取官网版本文件</td><td>仅版本检查使用</td><td>无法检查更新，补光与拍照不受影响</td></tr>
 <tr><td>存储写入 <code>WRITE_EXTERNAL_STORAGE</code>（仅 Android 9 及以下）</td><td>把照片写入系统相册</td><td>否</td><td>无法保存照片</td></tr>
 <tr><td>存储读取 <code>READ_EXTERNAL_STORAGE</code></td><td>读取应用自己生成的照片文件用于回看</td><td>否</td><td>最近照片回看不可用</td></tr>
 </table>
@@ -55,7 +55,7 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid #eee;color:#666;fon
 <tr><td>相册保存组件（<code>gal</code>）</td><td>写入系统相册</td><td>否</td><td>无</td></tr>
 <tr><td>图像处理组件（<code>image</code>、<code>tflite_flutter</code>）</td><td>滤镜与美颜的本地计算</td><td>否</td><td>无</td></tr>
 <tr><td>屏幕常亮等系统能力（Android 系统）</td><td>保持补光屏幕常亮</td><td>否</td><td>无</td></tr>
-<tr><td>手动更新检查（Flutter/Dart 内置网络能力）</td><td>读取官网版本文件</td><td>仅手动点击时使用</td><td>无</td></tr>
+<tr><td>更新检查（Flutter/Dart 内置网络能力）</td><td>读取官网版本文件</td><td>启动时一次，手动点击时再读取</td><td>无</td></tr>
 </table>
 <p>以上组件均为实现本地功能而引入，不向各自提供方发送数据，不用于广告投放、用户画像或统计分析。本应用不嵌入第三方广告、推送、统计、埋点或崩溃上报 SDK。</p>
 
@@ -64,7 +64,7 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid #eee;color:#666;fon
 <ul>
 <li>已收集个人信息清单：无。</li>
 <li>与第三方共享个人信息清单：无。</li>
-<li>网络请求清单：仅在您点击「检查更新」时访问 <code>https://raccoonx.cn/lumi/version.json</code>，不携带个人信息。</li>
+<li>网络请求清单：启动后自动访问一次 <code>https://raccoonx.cn/lumi/version.json</code>，您在「更多」页点击「检查更新」时会再访问一次；两种请求都不携带个人信息。</li>
 </ul>
 <p>若后续版本因新增功能需要收集或共享个人信息，我们会先更新本政策与上述清单，并在相关功能启用前重新征得您的同意。</p>
 
@@ -89,13 +89,12 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid #eee;color:#666;fon
 
 <h2>十、联系我们</h2>
 <p>
-运营主体：山东葛氏健康产业有限公司<br>
+运营主体：浣熊工具<br>
 应用名称：浣熊补光灯（<code>com.raccoonx</code>）<br>
 邮箱：sdfiyon@gmail.com<br>
-网址：<a href="https://raccoonx.cn">https://raccoonx.cn</a><br>
-通信地址：山东省济南市起步区崔寨街道牛家村 600 号黄河数字经济产业中心 M7 号楼 2021-3 号
+网址：<a href="https://raccoonx.cn">https://raccoonx.cn</a>
 </p>
 
-<footer>本政策适用于在中国大陆地区通过官方网站或小米应用商店发布的版本。<a href="privacy_lumi.html">Google Play 版隐私政策</a>另行列示。</footer>
+<footer>本政策适用于在中国大陆地区通过官方网站发布的版本。<a href="privacy_lumi.html">Google Play 版隐私政策</a>另行列示。</footer>
 </body>
 </html>
