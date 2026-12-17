@@ -636,7 +636,7 @@
 <div class="tb-inner reveal glow">
 <div class="tb-main">
 <div class="tb-eyebrow"><i class="fas fa-cloud-download-alt"></i> 已被全球用户使用</div>
-<div class="tb-num"><span class="val" id="dockerPulls">0</span></div>
+<div class="tb-num"><span class="val" id="dockerPulls">43k+</span></div>
 <div class="tb-label">Docker 镜像累计拉取</div>
 <div class="tb-sub">DBA 与运维团队正在用 RaccoonX 守护他们的数据库</div>
 </div>
@@ -1346,6 +1346,10 @@ DM8 达梦（走纯 Java JDBC 驱动）、崖山 YashanDB、MongoDB、Redis、Cl
           el.style.animation = 'dbcheckPullsFade .6s ease';
           return true;
         }
+        function fmtK(n){
+          n = Number(n) || 0;
+          return n >= 1000 ? Math.floor(n / 1000) + 'k' : String(n);
+        }
         // 1) 徽标接口：https://img.shields.io/docker/pulls/jackge12345/dbcheck
         fetch('https://img.shields.io/docker/pulls/' + repo + '.json', {cache:'no-store'})
           .then(function(r){ if(!r.ok) throw new Error('badge http ' + r.status); return r.json(); })
@@ -1358,7 +1362,7 @@ DM8 达梦（走纯 Java JDBC 驱动）、崖山 YashanDB、MongoDB、Redis、Cl
               .then(function(r){ return r.json(); })
               .then(function(d){
                 var n = d && d.pull_count ? Number(d.pull_count) : 0;
-                if(n > 0) showBadge(n >= 1000 ? (Math.round(n / 100) / 10) + 'k' : String(n));
+                if(n > 0) showBadge(fmtK(n));
               })
               .catch(function(){});
           });
