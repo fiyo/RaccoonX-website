@@ -111,14 +111,16 @@ section .sub{text-align:center;color:var(--muted);margin-bottom:34px;font-size:1
 
 /* ---------- 功能一览 ---------- */
 .overview{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.overview-grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:44px;align-items:center}
-@media(max-width:800px){.overview-grid{grid-template-columns:1fr;gap:26px}.overview-grid img{max-width:340px;margin:0 auto}}
-.overview-grid img{width:100%;border-radius:16px;border:1px solid var(--line);box-shadow:0 18px 42px -28px rgba(20,25,80,.5)}
+.overview-grid{display:grid;grid-template-columns:minmax(0,248px) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:800px){.overview-grid{grid-template-columns:1fr;gap:26px}.overview-grid img{max-width:300px;max-height:none;margin:0 auto}}
+.overview-grid img{display:block;width:100%;max-width:248px;max-height:694px;object-fit:contain;object-position:top center;border-radius:16px;border:1px solid var(--line);box-shadow:0 18px 42px -28px rgba(20,25,80,.5)}
+.overview-lead{font-size:14px;line-height:1.9;color:var(--muted);margin:2px 0 14px}
 .overview-list{list-style:none}
-.overview-list li{display:flex;gap:12px;padding:13px 0;border-bottom:1px dashed var(--line);font-size:14px;line-height:1.8;color:#44507a}
+.overview-list li{display:flex;gap:14px;padding:15px 0;border-bottom:1px dashed var(--line)}
 .overview-list li:last-child{border-bottom:none}
-.overview-list i{flex:none;margin-top:5px;color:var(--blue)}
-.overview-list b{color:var(--ink)}
+.overview-list i{flex:none;margin-top:4px;color:var(--blue);font-size:15px}
+.overview-list b{display:block;color:var(--ink);font-size:15px;line-height:1.6}
+.overview-list small{display:block;font-size:13px;line-height:1.85;color:#5b6588;margin-top:3px}
 
 /* ---------- 深色 CTA ---------- */
 .cta-band{background:linear-gradient(135deg,#101a4a,#2b1459);color:#fff;padding:52px 0}
@@ -257,13 +259,31 @@ footer a{color:#666}
     <p class="sub">一张图看懂 MacDisplay 的定位、模式逻辑与隐私设计</p>
     <div class="overview-grid">
       <img src="/macdisplay/assets/features-long.webp" alt="MacDisplay 功能介绍长图：核心定位、扩展屏逻辑、低延迟触控回传、隐私安全">
-      <ul class="overview-list">
-        <li><i class="fas fa-circle-check"></i><span><b>核心定位</b>：把 Android 手机作为 Mac 的随身显示设备，无需额外购买硬件。</span></li>
-        <li><i class="fas fa-circle-check"></i><span><b>扩展屏逻辑</b>：Mac mini 独占主屏，接上显示器自动退为扩展屏。</span></li>
-        <li><i class="fas fa-circle-check"></i><span><b>低延迟触控回传</b>：60fps 流畅画面，触控操作实时回传。</span></li>
-        <li><i class="fas fa-circle-check"></i><span><b>隐私安全</b>：配对码加密、本地连接、不用账号、不走云端。</span></li>
-        <li><i class="fas fa-circle-check"></i><span><b>测试版免费</b>：macOS 与 Android 安装包均在官网直接下载，无需注册。</span></li>
-      </ul>
+      <div>
+        <p class="overview-lead">一张图浓缩了 MacDisplay 的核心设计理念与功能取舍。从设备定位、显示模式到交互体验和隐私保护，每一个设计都围绕一个目标：让 Android 手机成为 Mac 真正可用的第二块屏幕。无需额外购买显示器，无需复杂配置，也不依赖云端服务。</p>
+        <ul class="overview-list">
+          <li><i class="fas fa-circle-check"></i><span>
+            <b>01 · 核心定位：手机就是 Mac 的随身屏</b>
+            <small>把 Android 手机变成 Mac 真正可用的显示屏，打破多屏使用对物理显示器的依赖。无论是 Mac mini、MacBook 还是其他 macOS 设备，都能把画面延伸到手机上。无需额外购买便携显示器，一部手机就能为 Mac 增加一块随时可用的屏幕，移动办公、临时调试、空间有限的桌面都能灵活利用。</small>
+          </span></li>
+          <li><i class="fas fa-circle-check"></i><span>
+            <b>02 · 扩展屏逻辑：主屏与扩展屏智能切换</b>
+            <small>针对 Mac mini 无头场景设计。未接物理显示器时，手机独占主屏，直接承担主要显示任务；接上外接显示器后自动切换，外接显示器作为主屏，手机退为扩展屏，成为额外工作空间。一台 Mac，两种场景，一套自然衔接的显示逻辑，无需手动调整设置。</small>
+          </span></li>
+          <li><i class="fas fa-circle-check"></i><span>
+            <b>03 · 低延迟触控回传：60fps 流畅交互</b>
+            <small>画面不仅要清晰，更要跟手。以 60fps 为目标传输画面，支持点击、滑动、滚动等触控操作回传，手指触碰手机屏幕，指令即可回传至 Mac，让手机从被动显示变为可直接参与操作的交互终端。看得见，也能直接操作，让手机成为 Mac 的另一种交互入口。</small>
+          </span></li>
+          <li><i class="fas fa-circle-check"></i><span>
+            <b>04 · 隐私安全：配对码加密，本地直连</b>
+            <small>屏幕涉及大量个人信息，安全从设计之初就要考虑。通过配对码加密建立专属连接，画面传输在本地设备之间完成，不依赖云端中转，也不要求注册账号或绑定第三方服务。没有繁琐的账号体系，屏幕内容只在你的两台设备之间流转。让连接更简单，让隐私更可控。</small>
+          </span></li>
+          <li><i class="fas fa-circle-check"></i><span>
+            <b>05 · 测试版免费：官网下载，开箱即用</b>
+            <small>好用的工具不应该有复杂门槛。macOS 与 Android 测试版均可在官网直接获取，无需注册账号，无需付费订阅。完成两端安装、通过配对码建立连接即可开始使用。从下载、配对到实际使用，整个过程简单直观。免费体验，直接下载，让你的手机多一种可能。</small>
+          </span></li>
+        </ul>
+      </div>
     </div>
   </div></section>
 
