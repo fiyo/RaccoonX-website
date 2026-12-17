@@ -3,47 +3,112 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RaccoonX · 两款开源/实用工具</title>
-<meta name="description" content="RaccoonX 品牌下的两款软件：开源数据库智能巡检与实时监控平台，以及手机屏幕补光与自拍工具。">
+<title>RaccoonX · 三款实用工具</title>
+<meta name="description" content="RaccoonX 品牌下的三款软件：开源数据库智能巡检与实时监控平台、手机屏幕补光与自拍工具，以及即将发布的 MacDisplay（手机变 Mac 副屏，双模式自适应、Android 首发）。">
 <link rel="icon" href="/dbcheck_logo_icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
-:root{--orange:#E23B2E;--orange2:#FF7A3D;--ink:#1b1b1f;--muted:#666;--line:#eee}
+:root{--orange:#E23B2E;--orange2:#FF7A3D;--purple:#6d4bd8;--purple2:#9b7bff;--blue:#4B7BFF;--violet:#7B5CFF;--ink:#1b1b1f;--muted:#666;--line:#eee}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Inter,"Microsoft YaHei",sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
 header{padding:22px 0;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:22px}
 .brand img{width:36px;height:36px;object-fit:contain}
 .brand span{background:linear-gradient(90deg,var(--orange),var(--orange2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero{text-align:center;padding:76px 0 44px}
+
+/* ---------- HERO ---------- */
+.hero{text-align:center;padding:68px 0 30px}
 .hero .eyebrow{display:inline-block;padding:6px 16px;border-radius:999px;background:#fff1e9;color:var(--orange);font-size:13px;font-weight:600;margin-bottom:22px}
-.hero h1{font-family:"Space Grotesk","Microsoft YaHei",sans-serif;font-size:clamp(32px,5vw,52px);line-height:1.2;letter-spacing:-.5px}
+.hero h1{font-family:"Space Grotesk","Microsoft YaHei",sans-serif;font-size:clamp(30px,4.6vw,50px);line-height:1.2;letter-spacing:-.5px}
 .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--orange),var(--orange2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{margin-top:18px;color:var(--muted);font-size:17px;line-height:1.8}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:28px;padding:24px 0 80px}
-.card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;text-decoration:none;color:inherit;transition:transform .25s,box-shadow .25s,border-color .25s}
+.hero p{margin-top:18px;color:var(--muted);font-size:16px;line-height:1.8}
+
+/* ---------- 新品预告条 ---------- */
+.notice{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 18px;margin:30px auto 0;padding:12px 20px;max-width:760px;border:1px solid #e2e6ff;border-radius:14px;background:linear-gradient(90deg,#f2f5ff,#f5f0ff);text-decoration:none;color:inherit;transition:box-shadow .25s,border-color .25s}
+.notice:hover{border-color:#c9d3ff;box-shadow:0 12px 30px -20px rgba(75,123,255,.65)}
+.notice .ico{width:30px;height:30px;flex:none;border-radius:9px;background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.notice .txt{font-size:14px;color:#3a3f5c;line-height:1.6;text-align:left}
+.notice .txt b{color:#3b4bb8}
+.notice .soon{flex:none;font-size:11px;font-weight:800;letter-spacing:.6px;color:#4B7BFF;background:#fff;border:1px solid #d8e0ff;border-radius:999px;padding:5px 11px}
+
+/* ---------- 产品卡 ---------- */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding:32px 0 80px}
+.card{position:relative;display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;text-decoration:none;color:inherit;transition:transform .25s,box-shadow .25s,border-color .25s}
 .card:hover{transform:translateY(-6px);box-shadow:0 20px 48px rgba(226,59,46,.13);border-color:#ffd2c4}
-.card .top{height:190px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#fff4ec,#ffe6d9)}
-.card.app .top{background:linear-gradient(135deg,#f2edff,#e7dcff)}
+.card .top{height:190px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(135deg,#fff4ec,#ffe6d9)}
 .card .top img{width:150px;height:150px;object-fit:contain;filter:drop-shadow(0 8px 16px rgba(0,0,0,.12))}
-.card .body{padding:26px 28px 30px;flex:1;display:flex;flex-direction:column}
-.card .tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.5px;padding:4px 10px;border-radius:6px;background:#fff1e9;color:var(--orange)}
-.card.app .tag{background:#efe9ff;color:#6d4bd8}
-.card h2{font-family:"Space Grotesk","Microsoft YaHei",sans-serif;font-size:26px;margin:14px 0 6px}
-.card .en{color:#999;font-size:13px;font-family:"Space Grotesk",sans-serif}
-.card p{color:var(--muted);line-height:1.8;margin-top:16px;font-size:15px}
-.card ul{list-style:none;margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
-.card li{font-size:12px;color:#555;background:#f7f7f7;border-radius:999px;padding:5px 12px}
-.card .go{margin-top:auto;padding-top:24px;color:var(--orange);font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
-.card.app .go{color:#6d4bd8}
+.card.app .top{background:linear-gradient(135deg,#f2edff,#e7dcff)}
+.card.app:hover{box-shadow:0 20px 48px rgba(109,75,216,.15);border-color:#d9ccff}
+.card .body{padding:24px 24px 28px;flex:1;display:flex;flex-direction:column;min-width:0}
+.card .tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.3px;padding:4px 10px;border-radius:6px;background:#fff1e9;color:var(--orange)}
+.card.app .tag{background:#efe9ff;color:var(--purple)}
+.card h2{font-family:"Space Grotesk","Microsoft YaHei",sans-serif;font-size:23px;margin:14px 0 6px}
+.card .en{color:#999;font-size:12px;font-family:"Space Grotesk",sans-serif}
+.card p{color:var(--muted);line-height:1.8;margin-top:16px;font-size:14px}
+.card ul{list-style:none;margin-top:16px;display:flex;flex-wrap:wrap;gap:7px}
+.card li{font-size:12px;color:#555;background:#f7f7f7;border-radius:999px;padding:5px 11px}
+.card .go{margin-top:auto;padding-top:22px;color:var(--orange);font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px}
+.card.app .go{color:var(--purple)}
 .card .go i{transition:transform .2s}
 .card:hover .go i{transform:translateX(5px)}
+
+/* ---------- 新品卡：蓝紫 + 设备示意 ---------- */
+.card.new .top{background:linear-gradient(135deg,#e9efff,#e5dcff)}
+.card.new{border-color:#e6e9ff}
+.card.new:hover{box-shadow:0 20px 48px rgba(75,123,255,.16);border-color:#c9d3ff;transform:translateY(-3px)}
+.card.new .tag{background:#e8edff;color:#3b5bd8}
+.card.new li{background:#f1f3ff;color:#4a5170}
+.card.new .go{color:#4B7BFF}
+.card.new .en{color:#9298b5}
+/* 横屏设备复刻截图：紫色 macOS 壁纸 + Finder 窗口 + 悬浮按钮 */
+.device{position:relative;width:100%;max-width:280px;aspect-ratio:16/9;border:5px solid #101114;border-radius:16px;background:#000;box-shadow:0 16px 34px rgba(40,30,90,.3);overflow:hidden;transform:rotate(-2deg)}
+.device .wallpaper{position:absolute;inset:0;background:radial-gradient(120% 130% at 55% 110%,#a12fd8 0%,#6d1bbf 42%,#2b0a56 100%)}
+.device .wallpaper::after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,transparent 46%,rgba(255,120,190,.18) 62%,transparent 78%)}
+.device .status{position:absolute;top:5px;left:9px;right:9px;display:flex;justify-content:space-between;color:rgba(255,255,255,.85);font-size:7px;font-weight:600}
+.device .finder{position:absolute;left:16%;top:14%;width:62%;height:68%;border-radius:4px;background:rgba(38,38,42,.93);border:1px solid rgba(255,255,255,.14);box-shadow:0 6px 18px rgba(0,0,0,.35);overflow:hidden}
+.device .finder .bar{height:12px;background:rgba(72,72,78,.95);display:flex;align-items:center;gap:3px;padding:0 5px;border-bottom:1px solid rgba(255,255,255,.08)}
+.device .finder .bar i{width:3px;height:3px;border-radius:50%;background:#ff5f57}
+.device .finder .bar i:nth-child(2){background:#febc2e}
+.device .finder .bar i:nth-child(3){background:#28c840}
+.device .finder .rows{padding:5px 6px}
+.device .finder .rows span{display:block;height:4px;margin-bottom:4px;border-radius:2px;background:rgba(255,255,255,.16)}
+.device .finder .rows span:nth-child(3n){width:64%;background:rgba(120,180,255,.35)}
+.device .finder .rows span:nth-child(4n){width:82%}
+.device .fabs{position:absolute;right:8px;bottom:11px;display:flex;gap:6px}
+.device .fabs b{width:17px;height:17px;border-radius:6px;background:rgba(25,25,28,.9);color:#fff;font-size:9px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.device .fabs b.link{background:linear-gradient(135deg,#4B7BFF,#6f9bff);font-size:8px}
+.device .home{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:38%;height:2px;border-radius:2px;background:rgba(255,255,255,.65)}
+.card.new .ribbon{position:absolute;top:14px;right:14px;z-index:2;font-size:11px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--blue),var(--violet));padding:5px 10px;border-radius:999px;box-shadow:0 6px 14px rgba(75,123,255,.35)}
+
 footer{border-top:1px solid var(--line);padding:28px 0;color:#999;font-size:13px;text-align:center;line-height:1.9}
 footer a{color:#666}
-@media(max-width:640px){.hero{padding:52px 0 30px}.cards{padding-bottom:50px}}
+
+/* ---------- 响应式：平板两列 / 手机单列，禁止横向溢出 ---------- */
+@media(max-width:980px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card.new{grid-column:1 / -1}
+  .card.new .top{height:210px}
+  .device{max-width:320px}
+}
+@media(max-width:680px){
+  .hero{padding:48px 0 22px}
+  .hero p{font-size:15px}
+  .notice{margin-top:24px;padding:12px 14px;gap:10px}
+  .notice .txt{font-size:13px;flex:1 1 100%;text-align:center}
+  .cards{grid-template-columns:1fr;gap:20px;padding:24px 0 52px}
+  .card.new{grid-column:auto}
+  .card .top,.card.new .top{height:180px}
+  .card .body{padding:22px 20px 24px}
+  .device{max-width:270px;transform:none}
+  .ribbon{font-size:10px}
+}
+@media(max-width:380px){
+  .device{max-width:230px;border-width:4px}
+  .hero h1{font-size:28px}
+}
 </style>
 </head>
 <body>
@@ -51,10 +116,16 @@ footer a{color:#666}
 
 <main class="wrap">
   <div class="hero">
-    <div class="eyebrow"><i class="fas fa-paw"></i> 一个品牌 · 两款软件</div>
+    <div class="eyebrow"><i class="fas fa-paw"></i> 一个品牌 · 三款软件</div>
     <h1>选择你要了解的 <em>RaccoonX</em> 产品</h1>
-    <p>从数据库运维到手机摄影，两款工具，同一个开源精神。</p>
+    <p>从数据库运维、手机摄影到 MacDisplay，三款工具，一样认真做产品。</p>
   </div>
+
+  <a class="notice" href="#macdisplay">
+    <span class="ico"><i class="fas fa-mobile-screen-button"></i></span>
+    <span class="txt"><b>新作预告 · MacDisplay</b> · 手机一连，Mac 多一块屏；无头 Mac mini 也有主屏</span>
+    <span class="soon">COMING SOON</span>
+  </a>
 
   <div class="cards">
     <a class="card" href="/raccoonx/">
@@ -72,7 +143,7 @@ footer a{color:#666}
     <a class="card app" href="/lumi/">
       <div class="top"><img src="/lumi/app_icon.png" alt="浣熊补光灯图标"></div>
       <div class="body">
-        <span class="tag">Google Play · 付费下载</span>
+        <span class="tag">官网免费下载</span>
         <h2>浣熊补光灯</h2>
         <div class="en">Raccoon Light</div>
         <p>手机屏幕补光与自拍辅助工具。多区控光、精确色温、实时美颜滤镜、音量键全隐藏盲拍。无广告、无账号、不收集任何数据。</p>
@@ -80,6 +151,27 @@ footer a{color:#666}
         <div class="go">产品介绍 <i class="fas fa-arrow-right"></i></div>
       </div>
     </a>
+
+    <div class="card new" id="macdisplay">
+      <div class="top">
+        <span class="ribbon">即将发布</span>
+        <div class="device" aria-label="手机横屏显示 Mac 桌面的示意图">
+          <div class="wallpaper"></div>
+          <div class="status"><span>21:47</span><span>5G ▮</span></div>
+          <div class="finder"><div class="bar"><i></i><i></i><i></i></div><div class="rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+          <div class="fabs"><b>i</b><b class="link"><i class="fas fa-link"></i></b></div>
+          <div class="home"></div>
+        </div>
+      </div>
+      <div class="body">
+        <span class="tag">即将发布 · 商业软件</span>
+        <h2>MacDisplay</h2>
+        <div class="en">Phone as a Mac Display</div>
+        <p>让 Android 手机变成 Mac 的一块屏：无头 Mac mini 独占主屏，接上显示器自动退为扩展屏。配对码加密连接、触控回传、60fps 低延迟，不用买硬件、不用账号、不走云端。</p>
+        <ul><li>双模式自适应</li><li>无头 Mac mini</li><li>配对加密</li><li>触控回传</li><li>Android 首发</li></ul>
+        <div class="go">敬请期待 <i class="fas fa-bell"></i></div>
+      </div>
+    </div>
   </div>
 </main>
 
