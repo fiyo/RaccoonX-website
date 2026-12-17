@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MacDisplay — 让 Android 手机变成 Mac 的一块屏</title>
+<meta name="description" content="MacDisplay 测试版免费下载：把 Android 手机变成 Mac 的一块屏。无头 Mac mini 独占主屏、接上显示器自动退为扩展屏，配对码加密、60fps 低延迟触控回传，本地连接不走云端。提供 macOS 与 Android 安装包。">
+<link rel="icon" href="/macdisplay/assets/icon.png">
+<link rel="apple-touch-icon" href="/macdisplay/assets/app-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{--blue:#4B7BFF;--violet:#7B5CFF;--cyan:#22d3ee;--ink:#141a2e;--muted:#5b6480;--line:#e6eaff;--soft:#f6f8ff;--dark:#0b1024}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:Inter,"Microsoft YaHei",sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* ---------- 导航 ---------- */
+header.nav{position:sticky;top:0;z-index:200;background:rgba(255,255,255,.82);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid transparent;transition:background .3s,box-shadow .3s,border-color .3s}
+header.nav.scrolled{background:rgba(255,255,255,.94);border-bottom-color:var(--line);box-shadow:0 12px 32px -26px rgba(75,123,255,.65)}
+.nav-inner{max-width:1080px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:19px;white-space:nowrap}
+.brand img{width:38px;height:38px;border-radius:10px;box-shadow:0 2px 10px rgba(75,123,255,.2)}
+.brand .beta{font-family:Inter,sans-serif;font-size:10px;font-weight:800;letter-spacing:.4px;color:var(--blue);background:#eaf0ff;border:1px solid #d8e2ff;padding:3px 7px;border-radius:999px}
+.nav-links{display:flex;gap:4px;align-items:center;font-size:14px;color:#555}
+.nav-links a{padding:8px 11px;border-radius:9px;transition:color .2s,background .2s;white-space:nowrap}
+.nav-links a:hover{color:var(--blue);background:#eef2ff}
+.nav-actions{display:flex;align-items:center;gap:9px}
+.nav-home{font-size:13px;color:#666;padding:8px 10px;border-radius:9px;transition:color .2s,background .2s;white-space:nowrap}
+.nav-home:hover{color:var(--blue);background:#eef2ff}
+.btn-nav{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;font-size:13px;font-weight:700;box-shadow:0 8px 20px -10px rgba(75,123,255,.75);white-space:nowrap;transition:transform .2s}
+.btn-nav:hover{transform:translateY(-2px)}
+.menu-toggle{display:none;background:none;border:none;cursor:pointer;font-size:1.25rem;color:var(--ink)}
+@media(max-width:900px){
+  .nav-links{display:none;position:absolute;top:64px;left:12px;right:12px;flex-direction:column;align-items:stretch;background:#fff;padding:12px;border-radius:14px;box-shadow:0 20px 48px -20px rgba(20,30,80,.3);border:1px solid var(--line)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:11px 14px}
+  .menu-toggle{display:block}
+  .btn-nav{display:none}
+}
+@media(max-width:420px){.nav-home{display:none}}
+
+/* ---------- HERO ---------- */
+.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:center;padding:60px 0 52px}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:32px;padding:40px 0 32px}}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;background:#eef2ff;color:var(--blue);font-size:12px;font-weight:700;margin-bottom:18px}
+h1{font-family:"Space Grotesk","Microsoft YaHei",sans-serif;font-size:clamp(32px,5vw,50px);line-height:1.22;letter-spacing:-.6px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);line-height:1.9;margin-top:18px;font-size:16px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.badges span{font-size:12px;font-weight:600;color:#44507a;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.badges span b{color:var(--blue)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+@media(max-width:680px){.cta .btn{width:100%}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 22px;border-radius:11px;font-weight:700;font-size:15px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;box-shadow:0 10px 24px -10px rgba(75,123,255,.75)}
+.btn-ghost{border:1px solid var(--line);color:#444;background:#fff}
+.hero-visual{position:relative;min-width:0}
+.hero-visual img{width:100%;border-radius:18px;box-shadow:0 26px 60px -26px rgba(20,25,80,.55);border:1px solid #e9e9ff}
+.hero-visual .float{position:absolute;left:-14px;bottom:-16px;display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;box-shadow:0 14px 34px -18px rgba(20,25,80,.5);font-size:12px;font-weight:700;color:#3a4570}
+.hero-visual .float i{color:var(--cyan)}
+@media(max-width:860px){.hero-visual img{max-width:620px;margin:0 auto}.hero-visual .float{left:12px}}
+
+/* ---------- 数字条 ---------- */
+.band{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:34px 0}
+.band .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+@media(max-width:760px){.band .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.band .grid .stat:last-child{grid-column:1 / -1}}
+.stat{text-align:center;min-width:0}
+.stat .n{font-family:"Space Grotesk",sans-serif;font-size:clamp(20px,3vw,28px);font-weight:700;color:var(--blue);line-height:1.25;word-break:break-word}
+.stat .t{color:var(--muted);font-size:12px;margin-top:6px}
+
+section{padding:62px 0}
+section h2{font-family:"Space Grotesk","Microsoft YaHei",sans-serif;font-size:clamp(24px,3.4vw,30px);text-align:center;margin-bottom:12px}
+section .sub{text-align:center;color:var(--muted);margin-bottom:34px;font-size:14px;line-height:1.8}
+
+/* ---------- 核心能力 ---------- */
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.feat{border:1px solid var(--line);border-radius:16px;padding:24px;background:#fff;transition:transform .2s,box-shadow .2s,border-color .2s}
+.feat:hover{transform:translateY(-4px);border-color:#c9d6ff;box-shadow:0 18px 40px -28px rgba(75,123,255,.6)}
+.feat .ic{width:44px;height:44px;border-radius:13px;background:#eef2ff;color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:19px}
+.feat h3{font-size:17px;margin:14px 0 8px}
+.feat p{color:var(--muted);font-size:14px;line-height:1.85}
+
+/* ---------- 双模式（深色） ---------- */
+.modes{background:linear-gradient(160deg,#0b1024 0%,#161a4a 55%,#2b1459 100%);color:#fff;position:relative;overflow:hidden}
+.modes:before{content:"";position:absolute;right:-180px;top:-180px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(123,92,255,.32),transparent 68%)}
+.modes .wrap{position:relative;z-index:1}
+.modes h2{color:#fff}
+.modes .sub{color:rgba(255,255,255,.7)}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+@media(max-width:760px){.flow{grid-template-columns:1fr}}
+.flow-step{position:relative;border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:22px;background:rgba(255,255,255,.06);min-width:0}
+.flow-step .n{font-family:"Space Grotesk",sans-serif;font-size:12px;font-weight:700;color:var(--cyan);letter-spacing:1px}
+.flow-step h3{font-size:17px;margin:10px 0 8px}
+.flow-step p{font-size:13px;line-height:1.85;color:rgba(255,255,255,.76)}
+.flow-step .pill{display:inline-block;margin-top:12px;font-size:11px;font-weight:700;border-radius:999px;padding:5px 10px;background:rgba(34,211,238,.14);color:#8ceeff;border:1px solid rgba(34,211,238,.28)}
+.modes-note{text-align:center;margin-top:24px;font-size:13px;color:rgba(255,255,255,.72);line-height:1.8}
+
+/* ---------- 界面预览 ---------- */
+.preview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:760px){.preview-grid{grid-template-columns:1fr;gap:22px;max-width:340px;margin:0 auto}}
+.shot{min-width:0;text-align:center}
+.shot img{width:100%;border-radius:16px;border:1px solid var(--line);box-shadow:0 18px 42px -28px rgba(20,25,80,.6)}
+.shot h3{font-size:15px;margin-top:14px}
+.shot p{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.7}
+
+/* ---------- 功能一览 ---------- */
+.overview{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.overview-grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:44px;align-items:center}
+@media(max-width:800px){.overview-grid{grid-template-columns:1fr;gap:26px}.overview-grid img{max-width:340px;margin:0 auto}}
+.overview-grid img{width:100%;border-radius:16px;border:1px solid var(--line);box-shadow:0 18px 42px -28px rgba(20,25,80,.5)}
+.overview-list{list-style:none}
+.overview-list li{display:flex;gap:12px;padding:13px 0;border-bottom:1px dashed var(--line);font-size:14px;line-height:1.8;color:#44507a}
+.overview-list li:last-child{border-bottom:none}
+.overview-list i{flex:none;margin-top:5px;color:var(--blue)}
+.overview-list b{color:var(--ink)}
+
+/* ---------- 深色 CTA ---------- */
+.cta-band{background:linear-gradient(135deg,#101a4a,#2b1459);color:#fff;padding:52px 0}
+.cta-inner{display:grid;grid-template-columns:1fr 240px;gap:32px;align-items:center}
+.cta-band h2{text-align:left;color:#fff;font-size:clamp(22px,3vw,28px);margin-bottom:10px}
+.cta-band p{color:rgba(255,255,255,.76);font-size:14px;line-height:1.8}
+.cta-band .cta{margin-top:20px}
+.cta-band .btn-ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff}
+.cta-band img{width:100%;max-width:240px;border-radius:16px;border:1px solid rgba(255,255,255,.18);box-shadow:0 18px 44px -24px rgba(0,0,0,.7)}
+@media(max-width:760px){.cta-inner{grid-template-columns:1fr}.cta-band img{display:none}.cta-band{padding:42px 0}}
+
+/* ---------- 下载 ---------- */
+.dl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:760px){.dl-grid{grid-template-columns:1fr}}
+.dl-card{border:1px solid var(--line);border-radius:18px;padding:26px;background:#fff;box-shadow:0 18px 46px -34px rgba(75,123,255,.55);min-width:0;display:flex;flex-direction:column}
+.dl-card .ic{width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,#eef2ff,#e9e0ff);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:22px}
+.dl-card h3{font-size:19px;margin:16px 0 6px}
+.dl-card .file{font-family:"Space Grotesk",sans-serif;font-size:12px;color:#8992b0;word-break:break-all}
+.dl-card p{font-size:13px;color:var(--muted);line-height:1.85;margin-top:12px}
+.dl-card .btn{margin-top:auto;align-self:flex-start}
+@media(max-width:420px){.dl-card .btn{width:100%}}
+.dl-note{text-align:center;color:var(--muted);font-size:13px;line-height:1.9;margin-top:22px}
+.guide{margin-top:30px;border:1px solid var(--line);border-radius:18px;padding:26px;background:var(--soft)}
+.guide h3{font-size:17px;margin-bottom:16px}
+.guide h3 i{color:var(--blue);margin-right:8px}
+.guide-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:760px){.guide-cols{grid-template-columns:1fr}}
+.guide-cols b{display:block;font-size:14px;margin-bottom:8px}
+.guide-cols ol{margin-left:18px}
+.guide-cols li{font-size:13px;color:#44507a;line-height:1.85;margin-bottom:6px}
+.guide .hint{font-size:12px;color:var(--muted);margin-top:18px;padding:10px 12px;border-left:3px solid var(--violet);background:#fff;border-radius:0 8px 8px 0;line-height:1.8}
+code{font-family:Consolas,Monaco,monospace;font-size:12px;background:#eef2ff;color:#3b4bb8;padding:2px 6px;border-radius:5px;word-break:break-all}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:820px;margin:0 auto}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px;background:#fff}
+.faq summary{cursor:pointer;font-size:15px;font-weight:700;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--blue);font-size:20px;font-weight:400;flex:none}
+.faq details[open] summary:after{content:"−"}
+.faq details p{font-size:13px;color:var(--muted);line-height:1.9;margin-top:10px}
+
+/* ---------- 关于 / 页脚 ---------- */
+.about{background:var(--soft);border-top:1px solid var(--line);border-radius:18px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:700px){.about{grid-template-columns:1fr;padding:24px}}
+.about h3{font-size:20px;margin-bottom:12px}
+.about ul{list-style:none;line-height:2;color:var(--muted);font-size:14px}
+.about li:before{content:"✓";color:var(--blue);font-weight:700;margin-right:9px}
+.about .links{margin-top:16px;display:flex;gap:16px;flex-wrap:wrap}
+.about .links a{color:var(--blue);font-size:14px;font-weight:600}
+footer{border-top:1px solid var(--line);padding:28px 0;color:#999;font-size:13px;text-align:center;line-height:1.9}
+footer a{color:#666}
+</style>
+</head>
+<body>
+<header class="nav" id="nav"><div class="nav-inner">
+  <a class="brand" href="/macdisplay/"><img src="/macdisplay/assets/icon.png" alt="MacDisplay 图标"><span>MacDisplay</span><i class="beta">BETA</i></a>
+  <nav class="nav-links" id="navLinks">
+    <a href="#features">核心能力</a>
+    <a href="#modes">双模式</a>
+    <a href="#preview">界面预览</a>
+    <a href="#download">下载安装</a>
+    <a href="#faq">常见问题</a>
+  </nav>
+  <div class="nav-actions">
+    <a class="nav-home" href="/"><i class="fas fa-arrow-left"></i> 返回首页</a>
+    <a class="btn-nav" href="#download"><i class="fas fa-download"></i> 免费下载</a>
+    <button class="menu-toggle" aria-label="菜单" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+  </div>
+</div></header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <span class="eyebrow"><i class="fas fa-mobile-screen-button"></i> RaccoonX 旗下 · 测试版免费</span>
+      <h1>让 Android 手机变成<br><em>Mac 的一块屏</em></h1>
+      <p class="lead">把随身手机作为 Mac 的显示设备：无头 Mac mini 独占主屏，接上显示器自动退为扩展屏。配对码加密、60fps 低延迟触控回传，不用买硬件、不用账号、不走云端。</p>
+      <div class="badges">
+        <span><b>测试版免费</b></span><span>macOS + Android</span><span>本地连接</span><span>无需账号</span>
+      </div>
+      <div class="cta">
+        <a class="btn btn-primary" href="/macdisplay/downloads/MacDisplay-1.0.dmg"><i class="fa-brands fa-apple"></i> 下载 macOS 版</a>
+        <a class="btn btn-ghost" href="/macdisplay/downloads/MacDisplay-1.0.apk"><i class="fa-brands fa-android"></i> 下载 Android 版</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="/macdisplay/assets/hero.webp" alt="MacDisplay 宣传图：Android 手机显示 Mac 桌面，配无头 Mac mini、配对加密、60fps 低延迟等卖点">
+      <div class="float"><i class="fas fa-bolt"></i> 测试版 · 免费使用</div>
+    </div>
+  </div>
+
+  <div class="band"><div class="wrap grid">
+    <div class="stat"><div class="n">60fps</div><div class="t">低延迟流畅画面</div></div>
+    <div class="stat"><div class="n">2 种模式</div><div class="t">主屏 / 扩展屏自适应</div></div>
+    <div class="stat"><div class="n">配对加密</div><div class="t">配对码加密连接</div></div>
+    <div class="stat"><div class="n">本地连接</div><div class="t">画面与触控不出网</div></div>
+    <div class="stat"><div class="n">0</div><div class="t">账号 / 云端 / 额外硬件</div></div>
+  </div></div>
+
+  <section id="features"><div class="wrap">
+    <h2>核心能力</h2>
+    <p class="sub">一部手机，让 Mac 拥有一块随身屏幕</p>
+    <div class="feats">
+      <div class="feat"><div class="ic"><i class="fas fa-display"></i></div><h3>无头 Mac mini 独占主屏</h3><p>没有接显示器的 Mac mini 也能有主屏，手机一连就能看到桌面，无需额外购买硬件。</p></div>
+      <div class="feat"><div class="ic"><i class="fas fa-arrows-left-right-to-line"></i></div><h3>接上显示器自动退为扩展屏</h3><p>检测到已有物理显示器时自动切换为扩展屏模式，两种角色自适应，不用手动配置。</p></div>
+      <div class="feat"><div class="ic"><i class="fas fa-bolt"></i></div><h3>低延迟触控回传</h3><p>60fps 流畅画面，手机上的触控操作实时回传，操作跟手、画面流畅。</p></div>
+      <div class="feat"><div class="ic"><i class="fas fa-lock"></i></div><h3>配对码加密连接</h3><p>按界面提示输入配对码完成连接，连接经过加密，避免陌生设备随意接入。</p></div>
+      <div class="feat"><div class="ic"><i class="fas fa-network-wired"></i></div><h3>本地连接，更隐私</h3><p>画面与触控数据在本地网络内传输，不经云端中转，不上传个人信息。</p></div>
+      <div class="feat"><div class="ic"><i class="fas fa-user-slash"></i></div><h3>不用账号，不用订阅</h3><p>安装即用，无账号、无登录、无云同步；测试版免费开放，无广告。</p></div>
+    </div>
+  </div></section>
+
+  <section class="modes" id="modes"><div class="wrap">
+    <h2>双模式自适应</h2>
+    <p class="sub">同一部手机，按 Mac 的实际显示状态自动决定自己的角色</p>
+    <div class="flow">
+      <div class="flow-step"><div class="n">STEP 01</div><h3>无头 Mac mini</h3><p>Mac 没有接任何显示器时，手机作为独占主屏使用，桌面、窗口与操作都在手机上呈现。</p><span class="pill">主屏模式</span></div>
+      <div class="flow-step"><div class="n">STEP 02</div><h3>接上显示器</h3><p>给 Mac 接上物理显示器后，软件自动识别当前显示状态，无需手动切换配置。</p><span class="pill">状态检测</span></div>
+      <div class="flow-step"><div class="n">STEP 03</div><h3>自动退为扩展屏</h3><p>手机退为第二块屏幕，可用来放监控面板、聊天窗口或参考资料，主屏保持原有工作流。</p><span class="pill">扩展屏模式</span></div>
+    </div>
+    <p class="modes-note">无需硬件、无需账号、无需云端 —— 测试版免费体验完整流程。</p>
+  </div></section>
+
+  <section id="preview"><div class="wrap">
+    <h2>界面预览</h2>
+    <p class="sub">三张官方预览图，看看它能做什么</p>
+    <div class="preview-grid">
+      <div class="shot"><img src="/macdisplay/assets/preview-1.webp" alt="预览图：把手机变成 Mac 的随身屏，支持主屏扩展、便携显示、无线连接" loading="lazy"><h3>把手机变成 Mac 的随身屏</h3><p>主屏扩展 · 便携显示 · 无线连接</p></div>
+      <div class="shot"><img src="/macdisplay/assets/preview-2.webp" alt="预览图：低延迟触控回传，操作跟手画面流畅，60fps 实时响应" loading="lazy"><h3>低延迟触控回传</h3><p>60fps · 触控回传 · 实时响应</p></div>
+      <div class="shot"><img src="/macdisplay/assets/preview-3.webp" alt="预览图：本地连接更隐私，配对码加密、不用账号、不走云端" loading="lazy"><h3>本地连接，更隐私</h3><p>配对码加密 · 不用账号 · 不走云端</p></div>
+    </div>
+  </div></section>
+
+  <section class="overview" id="overview"><div class="wrap">
+    <h2>功能一览</h2>
+    <p class="sub">一张图看懂 MacDisplay 的定位、模式逻辑与隐私设计</p>
+    <div class="overview-grid">
+      <img src="/macdisplay/assets/features-long.webp" alt="MacDisplay 功能介绍长图：核心定位、扩展屏逻辑、低延迟触控回传、隐私安全">
+      <ul class="overview-list">
+        <li><i class="fas fa-circle-check"></i><span><b>核心定位</b>：把 Android 手机作为 Mac 的随身显示设备，无需额外购买硬件。</span></li>
+        <li><i class="fas fa-circle-check"></i><span><b>扩展屏逻辑</b>：Mac mini 独占主屏，接上显示器自动退为扩展屏。</span></li>
+        <li><i class="fas fa-circle-check"></i><span><b>低延迟触控回传</b>：60fps 流畅画面，触控操作实时回传。</span></li>
+        <li><i class="fas fa-circle-check"></i><span><b>隐私安全</b>：配对码加密、本地连接、不用账号、不走云端。</span></li>
+        <li><i class="fas fa-circle-check"></i><span><b>测试版免费</b>：macOS 与 Android 安装包均在官网直接下载，无需注册。</span></li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section class="cta-band"><div class="wrap cta-inner">
+    <div>
+      <h2>现在就把手机变成 Mac 的随身屏</h2>
+      <p>测试版免费，macOS 与 Android 安装包都在官网。两端装好，按界面提示输入配对码即可开始使用。</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#download"><i class="fas fa-download"></i> 立即下载</a>
+        <a class="btn btn-ghost" href="#features"><i class="fas fa-list"></i> 再看一遍功能</a>
+      </div>
+    </div>
+    <img src="/macdisplay/assets/banner-dark.webp" alt="MacDisplay 品牌图：笔记本与手机通过无穷符号连接">
+  </div></section>
+
+  <section id="download"><div class="wrap">
+    <h2>下载安装</h2>
+    <p class="sub">当前版本 1.0 · 测试版免费 · macOS 与 Android 双端安装包</p>
+    <div class="dl-grid">
+      <div class="dl-card">
+        <div class="ic"><i class="fa-brands fa-apple"></i></div>
+        <h3>Mac 端 · macOS 安装包</h3>
+        <div class="file">MacDisplay-1.0.dmg · 约 2.0 MB</div>
+        <p>在 Mac 上安装后运行，按界面提示与手机端配对。适用于无头 Mac mini 主屏、以及接了显示器后的扩展屏两种场景。</p>
+        <a class="btn btn-primary" href="/macdisplay/downloads/MacDisplay-1.0.dmg"><i class="fas fa-download"></i> 下载 DMG</a>
+      </div>
+      <div class="dl-card">
+        <div class="ic"><i class="fa-brands fa-android"></i></div>
+        <h3>手机端 · Android 安装包</h3>
+        <div class="file">MacDisplay-1.0.apk · 约 0.9 MB</div>
+        <p>在 Android 手机上安装后打开，与 Mac 端输入配对码即可连接。画面显示与触控回传都在本地网络完成。</p>
+        <a class="btn btn-primary" href="/macdisplay/downloads/MacDisplay-1.0.apk"><i class="fas fa-download"></i> 下载 APK</a>
+      </div>
+    </div>
+    <p class="dl-note">测试版免费开放，不收费、不订阅、无广告。两端都要装：先装 Mac 端，再装 Android 端，然后按界面提示配对。</p>
+
+    <div class="guide">
+      <h3><i class="fas fa-shield-halved"></i> 安装时提示风险怎么办</h3>
+      <div class="guide-cols">
+        <div>
+          <b><i class="fa-brands fa-apple"></i> macOS</b>
+          <ol>
+            <li>打开下载好的 <code>MacDisplay-1.0.dmg</code>，把应用拖进「应用程序」。</li>
+            <li>若提示「无法打开，因为开发者无法验证」，右键点应用选「打开」，或在「系统设置 → 隐私与安全性」里选择「仍要打开」。</li>
+            <li>首次运行时按系统提示授予屏幕录制 / 本地网络等必要权限，否则无法采集画面与连接手机。</li>
+          </ol>
+        </div>
+        <div>
+          <b><i class="fa-brands fa-android"></i> Android</b>
+          <ol>
+            <li>点开下载好的 APK，系统询问是否允许安装未知来源时，选择允许（通常是浏览器或文件管理器）。</li>
+            <li>出现「应用未备案」或风险提示时，核对文件来自本站后点「了解风险后继续安装」「仍然安装」。</li>
+            <li>装好后打开应用，按界面提示输入配对码完成与 Mac 端的连接。</li>
+          </ol>
+        </div>
+      </div>
+      <p class="hint">提示只会出现在安装环节。两端的画面与触控数据都在本地网络传输，不走云端，也不需要账号。测试版如遇兼容问题，欢迎邮件反馈。</p>
+    </div>
+  </div></section>
+
+  <section id="faq"><div class="wrap">
+    <h2>常见问题</h2>
+    <p class="sub">关于测试版、连接与隐私</p>
+    <div class="faq">
+      <details open><summary>测试版收费吗？</summary><p>测试版免费开放，不收费、不订阅、无广告，官网直接下载即可。正式版计划作为商业软件发布，测试版期间不限功能。</p></details>
+      <details><summary>需要账号或者联网到云端吗？</summary><p>不需要账号，也不走云端。Mac 端与手机端在本地网络内通过配对码加密连接，安装后即可使用。</p></details>
+      <details><summary>画面和触控数据会出网吗？</summary><p>不会。显示画面与触控回传都在本地连接中完成，不上传个人信息、不经过云端中转。</p></details>
+      <details><summary>现在支持哪些设备？</summary><p>测试版提供 macOS 端安装包（.dmg）与 Android 端安装包（.apk），两端都需要安装。其他平台暂未提供。</p></details>
+      <details><summary>手机和主屏是怎么切换的？</summary><p>没有接显示器的 Mac（如无头 Mac mini）会把手机作为独占主屏；接上物理显示器后自动退为扩展屏，不需要手动改配置。</p></details>
+      <details><summary>遇到问题怎么反馈？</summary><p>发邮件到 <a href="mailto:sdfiyon@gmail.com" style="color:#4B7BFF;font-weight:600">sdfiyon@gmail.com</a>，说明 Mac 机型、系统版本、手机型号与复现步骤即可。</p></details>
+    </div>
+  </div></section>
+
+  <section id="about"><div class="wrap">
+    <div class="about">
+      <div>
+        <h3>隐私优先</h3>
+        <ul>
+          <li>无账号、无登录、无云同步</li>
+          <li>画面与触控仅在本地连接中传输</li>
+          <li>配对码加密连接，不走云端</li>
+          <li>不收集个人信息，无广告 SDK</li>
+          <li>测试版免费，不订阅、不限功能</li>
+        </ul>
+      </div>
+      <div>
+        <h3>关于开发者</h3>
+        <ul>
+          <li>RaccoonX 旗下第三款软件</li>
+          <li>联系人：Jack Ge</li>
+          <li>联系：sdfiyon@gmail.com</li>
+          <li>GitHub：github.com/fiyo/DBCheck</li>
+        </ul>
+        <div class="links"><a href="/">← 返回产品列表</a><a href="/raccoonx/">RaccoonX 数据库巡检 →</a></div>
+      </div>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  © 2026 RaccoonX · MacDisplay · Jack Ge<br>
+  <a href="/">产品列表</a> · <a href="/raccoonx/">RaccoonX 数据库巡检</a> · <a href="/lumi/">浣熊补光灯</a> · <a href="mailto:sdfiyon@gmail.com">问题反馈</a>
+</div></footer>
+
+<script>
+  window.toggleMenu = function(){ var n=document.getElementById('navLinks'); if(n) n.classList.toggle('open'); };
+  (function(){
+    var nav=document.getElementById('nav'); if(!nav) return;
+    var onScroll=function(){ nav.classList.toggle('scrolled', window.scrollY>8); };
+    window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+    document.querySelectorAll('#navLinks a').forEach(function(a){
+      a.addEventListener('click',function(){ document.getElementById('navLinks').classList.remove('open'); });
+    });
+  })();
+</script>
+</body>
+</html>
